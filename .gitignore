@@ -1,0 +1,15 @@
+# Entorno virtual y caché de Python
+venv/
+env/
+__pycache__/
+
+# Dependencias y compilados de React
+node_modules/
+dist/
+
+# Variables de entorno (contraseñas, si las tuvieras)
+.env
+
+# Archivos basura del sistema operativo
+.DS_Store
+Thumbs.db

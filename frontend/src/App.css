@@ -1,0 +1,217 @@
+/* src/App.css */
+body {
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+}
+
+.calculadora-container {
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Diseño de las Pestañas (Tabs) */
+.tabs-nav {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6c757d;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px; /* Superpone el borde para que se vea conectado */
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: #007BFF;
+}
+
+.tab-btn.active {
+  color: #007BFF;
+  border-bottom: 3px solid #007BFF;
+}
+
+/* Efecto visual de Corchetes para la Matriz */
+.matriz-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin: 20px 0 30px 0;
+}
+
+.matriz-corchetes {
+  position: relative;
+  padding: 15px 25px;
+}
+
+.matriz-corchetes::before,
+.matriz-corchetes::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15px;
+  border: 3px solid #2c3e50;
+}
+
+.matriz-corchetes::before {
+  left: 0;
+  border-right: none;
+}
+
+.matriz-corchetes::after {
+  right: 0;
+  border-left: none;
+}
+
+/* Grilla e Inputs */
+.matriz-grid {
+  display: grid;
+  gap: 15px;
+}
+
+.matriz-grid.dos { grid-template-columns: repeat(2, 60px); }
+.matriz-grid.tres { grid-template-columns: repeat(3, 60px); }
+
+.matriz-input {
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+  text-align: center;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  color: #2c3e50;
+  transition: all 0.2s;
+}
+
+.matriz-input:focus {
+  outline: none;
+  border-color: #007BFF;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+/* Botones de acción */
+.botones-accion {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn-calcular {
+  padding: 12px 24px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-calcular:hover { background-color: #0056b3; }
+
+.btn-limpiar {
+  padding: 12px 24px;
+  background-color: #e9ecef;
+  color: #495057;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-limpiar:hover { background-color: #dde2e6; }
+
+/* Estilos para la Matriz Ampliada de Gauss */
+.matriz-grid.cuatro { 
+  grid-template-columns: 60px 60px 60px 20px 60px; /* El 20px es para la línea divisoria */
+  align-items: center;
+}
+
+.linea-divisoria {
+  width: 2px;
+  height: 80%;
+  background-color: #2c3e50;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.latex-resultado {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: #28a745;
+}
+
+/* src/App.css */
+
+.paso-a-paso-container {
+  border-left: 3px solid #dee2e6;
+  margin-left: 15px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.paso-item {
+  position: relative;
+  margin-bottom: 30px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* El circulito de la línea de tiempo */
+.paso-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #007BFF;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #007BFF;
+}
+
+.paso-explicacion {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.paso-formula {
+  background-color: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 6px;
+  overflow-x: auto; /* Habilita la barra de desplazamiento horizontal */
+  font-size: 1.3em;
+  /* Quitamos el display: flex y el center que rompían el inicio */
+  display: block; 
+}
+
+/* Le decimos a la librería KaTeX que se alinee a la izquierda si es muy largo, o se centre si entra bien */
+.paso-formula .katex-display {
+  margin: 0;
+  text-align: left !important; /* Forzamos a que empiece siempre desde la izquierda */
+  padding-bottom: 10px; /* Un margencito para que la barra de scroll no tape los números */
+}
